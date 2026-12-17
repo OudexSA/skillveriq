@@ -1,0 +1,5 @@
+{
+  "purge": "Historical TinyDB 3 spelling used only in migration examples.",
+  "purge_table": "Historical TinyDB 3 spelling used only in migration examples.",
+  "purge_tables": "Historical TinyDB 3 spelling used only in migration examples."
+}

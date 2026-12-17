@@ -43,6 +43,12 @@ class Precision(Case):
         self.assertGreater(r.coverage()["signatures"]["skipped"], 0)
         self.assertEqual(len(r.coverage()), 6)
 
+    def test_reason_required(self):
+        from test_svq import run
+        skill = self.skill()
+        (skill/"exceptions.json").write_text('{"fake":""}')
+        self.assertEqual(run("check", skill)[0], 2)
+
     def test_dynamic(self):
         r = self.verify("db = Dynamic(); db.search(1)", "class Dynamic:\n def __getattr__(self, k): pass")
         self.assertIn("unresolved", str(r.warnings))

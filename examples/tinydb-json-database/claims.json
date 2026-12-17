@@ -1,0 +1,93 @@
+[
+  {
+    "claim": "**`update(fields)` without a condition changes every document.** `remove()` without one raises `RuntimeError`; use `truncate()` to empty a table.",
+    "file": "tinydb/table.py",
+    "line": 673,
+    "snippet": "raise RuntimeError('Use truncate() to remove all documents')",
+    "commit": "1e39ad3a2d9eca57efd9019fd089b5a04676da95"
+  },
+  {
+    "claim": "**Parentheses around each comparison are required.** `User.a == 1 & User.b == 2` raises `TypeError`.",
+    "file": "docs/usage.rst",
+    "line": 197,
+    "snippet": "used for query modifiers have a higher operator precedence than comparison",
+    "commit": "1e39ad3a2d9eca57efd9019fd089b5a04676da95"
+  },
+  {
+    "claim": "**Treat results of `search()` as read-only.** They are the cached objects, so changing one corrupts the next identical search. Copy with `dict(doc)`, or `copy.deepcopy(doc)` for nested data.",
+    "file": "tinydb/table.py",
+    "line": 275,
+    "snippet": "self._query_cache[cond] = docs[:]",
+    "commit": "1e39ad3a2d9eca57efd9019fd089b5a04676da95"
+  },
+  {
+    "claim": "**Another process changed the file?** A repeated search may return old results. Call `db.clear_cache()`.",
+    "file": "tinydb/table.py",
+    "line": 700,
+    "snippet": "self._query_cache.clear()",
+    "commit": "1e39ad3a2d9eca57efd9019fd089b5a04676da95"
+  },
+  {
+    "claim": "**`CachingMiddleware` holds up to 1000 writes in memory.** The file stays empty until `close()` or `db.storage.flush()`, so a crash loses them.",
+    "file": "tinydb/middlewares.py",
+    "line": 86,
+    "snippet": "WRITE_CACHE_SIZE = 1000",
+    "commit": "1e39ad3a2d9eca57efd9019fd089b5a04676da95"
+  },
+  {
+    "claim": "**Only JSON types.** A `datetime` raises `TypeError: Object of type datetime is not JSON serializable`; store `value.isoformat()`. Integer keys come back as strings.",
+    "file": "tinydb/storages.py",
+    "line": 147,
+    "snippet": "serialized = json.dumps(data, **self.kwargs)",
+    "commit": "1e39ad3a2d9eca57efd9019fd089b5a04676da95"
+  },
+  {
+    "claim": "**Ordering against a different type raises `TypeError`.** `User.name < 3` fails if a name is text. A missing field just does not match.",
+    "file": "tinydb/queries.py",
+    "line": 286,
+    "snippet": "lambda value: value < rhs,",
+    "commit": "1e39ad3a2d9eca57efd9019fd089b5a04676da95"
+  },
+  {
+    "claim": "**`any` and `all` on a string field compare characters.** Use `search` for text.",
+    "file": "tinydb/queries.py",
+    "line": 425,
+    "snippet": "return is_sequence(value) and any(cond(e) for e in value)",
+    "commit": "1e39ad3a2d9eca57efd9019fd089b5a04676da95"
+  },
+  {
+    "claim": "**An empty list matches `all(condition)`** but not `all([\"x\"])`.",
+    "file": "tinydb/queries.py",
+    "line": 458,
+    "snippet": "return is_sequence(value) and all(cond(e) for e in value)",
+    "commit": "1e39ad3a2d9eca57efd9019fd089b5a04676da95"
+  },
+  {
+    "claim": "**Updates are not transactions.** If an operation such as `increment(\"x\")` hits a document without `x`, it raises `KeyError`. With in-memory or cached storage, earlier documents stay changed.",
+    "file": "tinydb/operations.py",
+    "line": 61,
+    "snippet": "doc[field] += 1",
+    "commit": "1e39ad3a2d9eca57efd9019fd089b5a04676da95"
+  },
+  {
+    "claim": "**Moving documents between tables keeps their ID**, so it can raise `ValueError: Document with ID 1 already exists`. Insert `dict(doc)` to get a new one.",
+    "file": "tinydb/table.py",
+    "line": 165,
+    "snippet": "f'already exists')",
+    "commit": "1e39ad3a2d9eca57efd9019fd089b5a04676da95"
+  },
+  {
+    "claim": "**A field named like a query method** (`search`, `map`, `any`, `test`) must be written `User[\"map\"]`.",
+    "file": "tinydb/queries.py",
+    "line": 208,
+    "snippet": "# the name as a method name first, only then call our ``__getattr__``",
+    "commit": "1e39ad3a2d9eca57efd9019fd089b5a04676da95"
+  },
+  {
+    "claim": "**Never build queries, `map` or `test` functions, or storage options from user input.** They run as code in your process.",
+    "file": "tinydb/queries.py",
+    "line": 397,
+    "snippet": "lambda value: func(value, *args),",
+    "commit": "1e39ad3a2d9eca57efd9019fd089b5a04676da95"
+  }
+]

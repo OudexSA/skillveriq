@@ -132,6 +132,9 @@ class Report:
 
     def claim_name(self, corpus, name: str, where: str, shown: str, level: str = "error"):
         """Claim a method or argument: it should occur in code, not just in prose."""
+        if name in getattr(corpus, "allowed", ()):
+            self.count("names", True)
+            return
         if name in corpus.old and name not in corpus.words:
             self.claim(False, where, f"{shown}: `{name}` appears only in the changelog; it may be gone", "warning")
         elif corpus.prose_only(name):
@@ -438,6 +441,7 @@ def check_config(code, at, corpus, rep):
 def check_grounding(skill: Path, root: Path, rep: Report, own: set, source: str = "", allow=(), api=()):
     corpus = Corpus(root)
     corpus.api = api
+    corpus.allowed = set(allow)
     corpus.words |= set(allow)
     corpus.code |= set(allow)
     for item in allow:
@@ -458,6 +462,8 @@ def check_grounding(skill: Path, root: Path, rep: Report, own: set, source: str 
                 elif re.fullmatch(r"[A-Za-z_][\w.]*\(.*\)", code):
                     if code.split(".")[0] in STDLIB:
                         continue
+                    if re.fullmatch(r"[A-Za-z_]\w*\(\s*\d+(?:\s*,\s*\d+)*\s*\)", code):
+                        check_python(code, at, corpus, rep)
                     chain = code.split("(")[0].split(".")
                     for part in chain[1:] or chain:      # the first link is usually a variable
                         if part not in PY_BUILTIN and part not in JS_COMMON and len(part) > 2:

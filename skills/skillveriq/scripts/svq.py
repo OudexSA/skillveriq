@@ -56,6 +56,13 @@ def cmd_scaffold(a):
 
 def cmd_check(a):
     ev = load_evidence(a.work) if a.work else None
+    exceptions = Path(a.skill) / "exceptions.json"
+    if exceptions.exists():
+        data = json.loads(exceptions.read_text(encoding="utf8"))
+        if not isinstance(data, dict) or any(not k or not isinstance(v, str) or not v.strip()
+                                             for k, v in data.items()):
+            raise SVQError("exceptions.json requires an explanation for each name")
+        a.allow.extend(data)
     rep = check_mod.check(a.skill, ev, a.allow)
     if a.json:
         print(json.dumps({"errors": rep.errors, "warnings": rep.warnings, "claims": rep.claims,

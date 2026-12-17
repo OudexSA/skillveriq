@@ -27,3 +27,16 @@ jobs:
           python skills/skillveriq/scripts/svq.py check examples/tinydb-json-database
           python skills/skillveriq/scripts/svq.py check examples/pup-html-extraction
           python skills/skillveriq/scripts/svq.py check examples/artemis-android
+  pinned:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python tests/check_examples.py
+      - run: python -m pip install -r requirements-syntax.txt
+      - run: python -m unittest discover -s tests -p test_syntax.py
