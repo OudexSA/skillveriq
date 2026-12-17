@@ -438,5 +438,7 @@ def run(src: dict) -> dict:
     ev = analyze(src)
     work = Path(src["work"])
     (work / "evidence.json").write_text(json.dumps(ev, indent=1, ensure_ascii=False), encoding="utf-8")
+    if not (work / "claims.json").exists():
+        (work / "claims.json").write_text("[]", encoding="utf8")
     (work / "brief.md").write_text(brief(ev), encoding="utf-8")
     return ev

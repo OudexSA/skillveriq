@@ -23,6 +23,20 @@ class Precision(Case):
         self.assertEqual(len(r.errors), 3, r.errors)
         self.assertIn("contains", str(r.errors))
 
+    def test_citations(self):
+        import json
+        ev = svq.load_evidence(self.work())
+        sha = ev["source"]["commit"]
+        draft = self.skill(GOOD.replace("{commit}", sha) + "\n## Pitfalls\n- Keep notes.\n")
+        self.assertIn("unverified", str(check.check(draft, ev).warnings))
+        path = self.tmp / "work/claims.json"
+        row = dict(claim="Keep notes.", file="notable/store.py", line=2, snippet="Keeps notes", commit=sha)
+        path.write_text(json.dumps([row]))
+        self.assertFalse(check.check(draft, ev).warnings)
+        for field, value in [("line", 1), ("commit", "0"*40), ("file", "../bad")]:
+            path.write_text(json.dumps([{**row, field: value}]))
+            self.assertTrue(check.check(draft, ev).errors)
+
     def test_dynamic(self):
         r = self.verify("db = Dynamic(); db.search(1)", "class Dynamic:\n def __getattr__(self, k): pass")
         self.assertIn("unresolved", str(r.warnings))

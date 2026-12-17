@@ -24,7 +24,10 @@ def load_evidence(work: str) -> dict:
     p = Path(work) / "evidence.json"
     if not p.is_file():
         raise SVQError(f"no evidence.json in {work} (run `fetch` first)")
-    return json.loads(p.read_text(encoding="utf-8"))
+    ev = json.loads(p.read_text(encoding="utf-8"))
+    ev["source"]["work"] = str(p.parent)
+    ev["source"]["repo"] = ev["source"]["root"]
+    return ev
 
 
 def cmd_fetch(a):

@@ -98,6 +98,10 @@ It refuses to replace a different version. Compare the two, and use `--force` on
 
 Finish with: what the skill does, where it is, one sentence to try it with, what was tested and what was not. Both agents normally notice new skills by themselves; a restart settles it if not. Details and differences: [references/platforms.md](references/platforms.md).
 
+## Cite behavior
+
+For every behavioral claim write an object in the WORK/claims.json array with claim (verbatim text from SKILL.md, omit bullet prefix), file (repository-relative), line (one-based), snippet (short exact substring on that line) and commit (full SHA matching skill metadata). Keep each Pitfalls bullet on one line. Inspect the source context yourself before treating a citation as support.
+
 ## Additional targets and checks
 
 For Cursor, Gemini CLI or Antigravity, select the matching --agent cursor, gemini or antigravity explicitly. The default pair remains Claude and Codex. Use scripts/studio.py audit SKILL WORK from a trusted workspace containing both directories. Resolve errors and inspect warnings. For an update with a known original use scripts/studio.py merge BASE LOCAL NEW OUTPUT, review the new folder and retain all inputs on conflict.

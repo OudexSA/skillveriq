@@ -472,6 +472,8 @@ def check(skill: str, evidence=None, allow=()) -> Report:
     if check_form(folder, rep, bool(evidence)) is None:
         return rep
     check_content(folder, rep)
+    from .claims import verify
+    verify(folder, evidence["source"] if evidence else None, rep)
     if evidence:
         own = {b for m in evidence["manifests"] for b in m["bins"]}
         for m in evidence["manifests"]:
