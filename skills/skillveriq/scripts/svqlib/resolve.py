@@ -41,6 +41,37 @@ def resolve(tree, at, corpus, rep, other):
     def unresolved(where, name):
         rep.add("warning", where, f"غير محسوم (unresolved): {name}")
 
+    def validate(node, item, where):
+        sig = item.get("signature")
+        name = item["name"]
+        if not sig or any(isinstance(x, ast.Starred) for x in node.args) or any(
+                k.arg is None for k in node.keywords):
+            unresolved(where, name)
+            return
+        pos = sig["positional"]
+        count = len(node.args)
+        supplied = set(pos[:count])
+        issues = []
+        if count > len(pos) and not sig["varargs"]:
+            issues.append(f"expected at most {len(pos)} positional arguments, got {count}")
+        names = set(pos[sig["positional_only"]:] + sig["keyword_only"])
+        for keyword in node.keywords:
+            arg = keyword.arg
+            if arg in names:
+                if arg in supplied:
+                    issues.append(f"duplicate {arg}")
+                supplied.add(arg)
+            elif not sig["kwargs"]:
+                issues.append(f"unexpected {arg}")
+        missing = set(pos[:sig["required"]] + sig["mandatory"]) - supplied
+        if missing:
+            issues.append("missing " + ", ".join(sorted(missing)))
+        rep.claim(not issues, where, "signature " + name + " " + ", ".join(issues))
+
+    def unique_method(name):
+        found = [i for (owner, key), items in index.items() if owner and key == name for i in items]
+        return found[0] if len(found) == 1 else None
+
     class Calls(ast.NodeVisitor):
         def visit_ImportFrom(self, node):
             for alias in node.names:
@@ -75,25 +106,35 @@ def resolve(tree, at, corpus, rep, other):
             self.generic_visit(node)
             f = node.func
             where = at(node.lineno - 1)
+            if isinstance(f, ast.Name) and f.id not in other:
+                name = aliases.get(f.id, f.id)
+                found = index.get((None, name), [])
+                target = found[0] if len(found) == 1 else unique_method(name) if not found else None
+                if target and target.get("signature"):
+                    validate(node, target, where)
             if not isinstance(f, ast.Attribute):
                 return
             owner = infer(f.value)
             if not owner:
                 if isinstance(f.value, ast.Name) and f.value.id in types:
                     unresolved(where, f.attr)
+                    candidate = unique_method(f.attr)
+                    if candidate:
+                        validate(node, candidate, where)
                 return
             handled.update((id(node), id(f)))
             method = find(owner, f.attr, set())
             label = f"{owner}.{f.attr}"
             if method is None:
                 unresolved(where, label)
+                candidate = unique_method(f.attr)
+                if candidate:
+                    validate(node, candidate, where)
             elif not method:
                 rep.claim(False, where, f"Unknown method {label}")
             else:
                 rep.claim(True, where, label)
-                for key in node.keywords:
-                    if key.arg:
-                        rep.claim_name(corpus, key.arg, where, "argument")
+                validate(node, method, where)
 
     Calls().visit(tree)
     return handled

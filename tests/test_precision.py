@@ -16,6 +16,13 @@ class Precision(Case):
         self.assertIn("fake", str(r.errors))
         self.assertNotIn("insert", str(r.errors))
 
+    def test_binding(self):
+        r = self.verify("contains(1,2,3,4,5,6); f(1, b=2); f(a=2); f(2, 3)",
+                        "class Table:\n def contains(self, cond=None, *, doc_id=None): pass\n"
+                        "def f(a, /, *, b): pass")
+        self.assertEqual(len(r.errors), 3, r.errors)
+        self.assertIn("contains", str(r.errors))
+
     def test_dynamic(self):
         r = self.verify("db = Dynamic(); db.search(1)", "class Dynamic:\n def __getattr__(self, k): pass")
         self.assertIn("unresolved", str(r.warnings))

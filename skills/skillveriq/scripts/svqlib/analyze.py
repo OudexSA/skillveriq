@@ -168,6 +168,21 @@ def overload(node) -> bool:
     return any(getattr(d, "id", getattr(d, "attr", "")) == "overload" for d in node.decorator_list)
 
 
+def signature(node, bound=False):
+    if node is None:
+        return None
+    a = node.args
+    pos = a.posonlyargs + a.args
+    required = len(pos) - len(a.defaults)
+    skip = bound and not any(ast.unparse(d) == "staticmethod" for d in node.decorator_list)
+    return dict(positional=[p.arg for p in pos[int(skip):]],
+                positional_only=max(0, len(a.posonlyargs) - int(skip)),
+                required=max(0, required - int(skip)), varargs=bool(a.vararg),
+                keyword_only=[p.arg for p in a.kwonlyargs],
+                mandatory=[p.arg for p, d in zip(a.kwonlyargs, a.kw_defaults) if d is None],
+                kwargs=bool(a.kwarg))
+
+
 def python_api(rel: Path, text: str) -> tuple:
     """(public definitions, names this module re-exports)"""
     try:
@@ -190,18 +205,18 @@ def python_api(rel: Path, text: str) -> tuple:
         doc = (ast.get_docstring(node) or "").strip().split("\n")[0][:140]
         where = f"{rel.as_posix()}:{node.lineno}"
         if isinstance(node, funcs):
-            items.append({"name": node.name, "sig": f"def {node.name}{_sig(node)}",
+            items.append({"name": node.name, "signature": signature(node), "sig": f"def {node.name}{_sig(node)}",
                           "at": where, "doc": doc})
             continue
         init = next((n for n in node.body if isinstance(n, funcs) and n.name == "__init__"), None)
         items.append({"name": node.name, "at": where, "doc": doc,
-                      "bases": [ast.unparse(b).split("[")[0].split(".")[-1] for b in node.bases],
+                      "signature": signature(init, True), "bases": [ast.unparse(b).split("[")[0].split(".")[-1] for b in node.bases],
                       "dynamic": any(getattr(n, "name", "") == "__getattr__" for n in node.body),
                       "sig": f"class {node.name}" + (_sig(init).replace(" -> None", "") if init else "")})
         for sub in node.body:
             if isinstance(sub, funcs) and not sub.name.startswith("_") and not overload(sub):
                 items.append({"name": sub.name, "owner": node.name, "at": f"{rel.as_posix()}:{sub.lineno}",
-                              "sig": f"{node.name}.{sub.name}{_sig(sub)}",
+                              "signature": signature(sub, True), "sig": f"{node.name}.{sub.name}{_sig(sub)}",
                               "doc": (ast.get_docstring(sub) or "").strip().split("\n")[0][:140]})
     return items, exports
 
@@ -358,7 +373,7 @@ def analyze(src: dict) -> dict:
             r"(^|/)(AGENTS\.md|CLAUDE\.md|GEMINI\.md|\.cursorrules|llms(-full)?\.txt|copilot-instructions\.md)$", n)],
         "license": detect_license(root, files), "languages": dict(langs.most_common()),
         "manifests": mans, "readme_headings": headings, "docs": docs[:40], "examples": examples[:40],
-        "cli_flags": flags, "env_vars": envs, "api": api[:400], "api_total": len(api),
+        "cli_flags": flags, "env_vars": envs, "api": list(api), "api_total": len(api),
         "workflows": [n for n in names if re.match(r"\.github/workflows/.+\.ya?ml$", n)],
         "task_files": [n for n in names if n.rsplit("/", 1)[-1] in
                        {"Makefile", "justfile", "Taskfile.yml", "noxfile.py", "tox.ini"}][:10],
