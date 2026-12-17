@@ -35,13 +35,14 @@ def measure(skill, ev, target):
     baseline = (skill/"SKILL.md").read_text(encoding="utf8")
     defects = json.loads(Path("tests/bad-skills.json").read_text())
     detected = 0
-    for code, expected in defects:
+    for code, expected, *level in defects:
         fence = chr(96)*3
         block = f"\n{fence}python\nfrom tinydb import TinyDB\ndb = TinyDB('test.json')\n{code}\n{fence}\n"
         (target/"SKILL.md").write_text(baseline + block, encoding="utf8")
         report = check.check(target, ev)
         line = len((baseline+block).splitlines()) - 1
-        hits = [x for x in report.errors + report.warnings if x["at"] == f"SKILL.md:{line}"]
+        pool = report.errors if level == ["error"] else report.errors + report.warnings
+        hits = [x for x in pool if x["at"] == f"SKILL.md:{line}"]
         if expected in str(hits):
             detected += 1
         else:

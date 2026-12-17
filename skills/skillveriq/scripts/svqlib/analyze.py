@@ -192,6 +192,10 @@ def python_api(rel: Path, text: str) -> tuple:
     except (SyntaxError, ValueError, RecursionError, MemoryError):
         return [], set()
     items, exports = [], set()
+    # What a module-level name is built from, for classes that inherit from `Base = wrap(Table)`.
+    built = {t.id: sorted({n.id for n in ast.walk(s.value) if isinstance(n, ast.Name)})
+             for s in tree.body if isinstance(s, (ast.Assign, ast.AnnAssign)) and s.value
+             for t in (s.targets if isinstance(s, ast.Assign) else [s.target]) if isinstance(t, ast.Name)}
     funcs = (ast.FunctionDef, ast.AsyncFunctionDef)
     for node in tree.body:
         if isinstance(node, ast.ImportFrom) and rel.name == "__init__.py":
@@ -209,8 +213,10 @@ def python_api(rel: Path, text: str) -> tuple:
                           "at": where, "doc": doc})
             continue
         init = next((n for n in node.body if isinstance(n, funcs) and n.name == "__init__"), None)
+        bases = [ast.unparse(b).split("[")[0].split(".")[-1] for b in node.bases]
         items.append({"name": node.name, "at": where, "doc": doc,
-                      "signature": signature(init, True), "bases": [ast.unparse(b).split("[")[0].split(".")[-1] for b in node.bases],
+                      "signature": signature(init, True), "bases": bases,
+                      "built": {b: built[b] for b in bases if b in built},
                       "dynamic": any(getattr(n, "name", "") == "__getattr__" for n in node.body),
                       "sig": f"class {node.name}" + (_sig(init).replace(" -> None", "") if init else "")})
         for sub in node.body:

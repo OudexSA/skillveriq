@@ -96,8 +96,8 @@ The checker flags unsupported interfaces. For example, it can report these findi
 
 ```text
 ERROR   SKILL.md:16: argument `autocommit=`: `autocommit` is not in the repository
-ERROR   SKILL.md:18: method: `find_one` is not in the repository
-warning SKILL.md:17: method: `purge` is in the documentation but not in the code; it may have been removed
+ERROR   SKILL.md:18: method `TinyDB.find_one`: `find_one` is not in the repository
+warning SKILL.md:17: method `TinyDB.purge`: `purge` is in the documentation but not in the code; it may have been removed
 grounding: 5 of 15 checkable claims found in the repository
 ```
 
@@ -153,7 +153,7 @@ svq package path/to/skill              # zip for the Claude apps
 ## Limits
 
 - Static matches and citation checks show where evidence exists. They cannot prove every behavioral claim. Reading and testing cover that part, and they depend on your agent.
-- Python supports argument binding. Optional syntax parsers extract declarations in seven additional languages. Dynamic dispatch can remain unresolved.
+- Python supports argument binding. Optional syntax parsers extract declarations in seven additional languages. Dynamic dispatch can remain unresolved. A name found nowhere in the repository is an error, unless the class has a base outside it.
 - Very large repositories are read up to 60 MB of text. Point it at a subfolder.
 - A desktop program with only a graphical interface makes a poor skill.
 

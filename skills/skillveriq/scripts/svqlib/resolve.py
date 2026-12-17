@@ -26,6 +26,28 @@ def resolve(tree, at, corpus, rep, other):
             uncertain |= hit is None
         return None if uncertain else False
 
+    def outside(owner, seen=frozenset()):
+        """A base class that the repository does not define, so its methods cannot be listed."""
+        classes = [c for c in index.get((None, owner), []) if "bases" in c]
+        if not classes:
+            return owner
+        for cls in classes:
+            for parent in cls["bases"]:
+                if parent in {"object", "ABC", "Generic", "Protocol"} | seen:
+                    continue
+                parts = [parent]
+                if (None, parent) not in index:
+                    parts = cls.get("built", {}).get(parent, [])
+                    known = [i for p in parts for i in index.get((None, p), [])]
+                    if any((None, p) not in index for p in parts) or not any("bases" in i for i in known):
+                        return parent
+                    parts = [p for p in parts if any("bases" in i for i in index[None, p])]
+                for part in parts:
+                    hit = outside(part, seen | {owner, parent})
+                    if hit:
+                        return hit
+        return None
+
     handled, aliases, types = set(), {}, {}
 
     def infer(expr):
@@ -41,7 +63,24 @@ def resolve(tree, at, corpus, rep, other):
     def unresolved(where, name):
         rep.area = "signatures"
         rep.count("signatures", True)
-        rep.add("warning", where, f"غير محسوم (unresolved): {name}")
+        rep.add("warning", where, f"unresolved: {name}")
+
+    def unknown(where, owner, name):
+        """The class forwards unknown names or has a base that cannot be read."""
+        label = f"{owner}.{name}"
+        owners = sorted({o for o, key in index if o and key == name})
+        base = None if owners else outside(owner)
+        if name in getattr(corpus, "allowed", ()):
+            rep.count("signatures", True)
+        elif owners:
+            unresolved(where, f"{label} (defined in {', '.join(owners[:3])})")
+        elif base:
+            unresolved(where, f"{label} (may come from `{base}`, outside the repository)")
+        elif name in corpus.code:
+            unresolved(where, f"{label} (no definition found; the word occurs in the code)")
+        else:
+            rep.count("signatures", True)
+            rep.claim_name(corpus, name, where, f"method `{label}`")
 
     def validate(node, item, where):
         sig = item.get("signature")
@@ -128,7 +167,7 @@ def resolve(tree, at, corpus, rep, other):
             method = find(owner, f.attr, set())
             label = f"{owner}.{f.attr}"
             if method is None:
-                unresolved(where, label)
+                unknown(where, owner, f.attr)
                 candidate = unique_method(f.attr)
                 if candidate:
                     validate(node, candidate, where)

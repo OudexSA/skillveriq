@@ -1,3 +1,4 @@
+import shutil
 from test_svq import Case, GOOD, svq, check
 
 
@@ -50,5 +51,35 @@ class Precision(Case):
         self.assertEqual(run("check", skill)[0], 2)
 
     def test_dynamic(self):
-        r = self.verify("db = Dynamic(); db.search(1)", "class Dynamic:\n def __getattr__(self, k): pass")
+        r = self.verify("db = Dynamic(); db.find(1)", "class Dynamic:\n def __getattr__(self, k): pass")
         self.assertIn("unresolved", str(r.warnings))
+
+    PROXY = ("from .typing import hint\nclass Table:\n def insert(self, x): pass\n"
+             "def wrap(c): return c\nTableBase: type = wrap(Table)\n"
+             "class DB(TableBase):\n def __getattr__(self, k): return getattr(Table(), k)\n")
+
+    def test_dynamic_invented_method(self):
+        """A forwarding class must not hide a method that exists nowhere."""
+        r = self.verify("db = DB(); db.insert(1)\ndb.find_one(1)", self.PROXY)
+        self.assertIn("find_one", str(r.errors))
+        self.assertNotIn("DB.insert", str(r.errors))
+        self.assertIn("defined in Table", str(r.warnings))
+
+    def test_dynamic_allowed(self):
+        (self.repo / "extra.py").write_text(self.PROXY, encoding="utf8")
+        self.commit()
+        ev = svq.load_evidence(self.work())
+        r = check.check(self.skill(GOOD + "\n```python\ndb = DB(); db.find_one(1)\n```\n"), ev, ["find_one"])
+        self.assertNotIn("find_one", str(r.errors + r.warnings))
+
+    def test_external_base_stays_a_warning(self):
+        """Inherited methods of other packages are real, although the repository never names them."""
+        for source in ("import requests\nclass DB(requests.Session): pass",
+                       "from x import declarative\nBase = declarative()\nclass DB(Base): pass",
+                       "from x import declarative\ndef make(): return declarative()\n"
+                       "Base = make()\nclass DB(Base): pass",
+                       "class DB(dict):\n def __getattr__(self, k): pass"):
+            shutil.rmtree(self.tmp / "work", ignore_errors=True)
+            r = self.verify("db = DB(); db.mount_adapter(1)", source)
+            self.assertNotIn("mount_adapter", str(r.errors), source)
+            self.assertIn("outside the repository", str(r.warnings), source)

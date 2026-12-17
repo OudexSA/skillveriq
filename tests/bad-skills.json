@@ -17,6 +17,12 @@
   ],
   [
     "db.not_real()",
-    "not_real"
+    "not_real",
+    "error"
+  ],
+  [
+    "db.find_one(x)",
+    "find_one",
+    "error"
   ]
 ]
