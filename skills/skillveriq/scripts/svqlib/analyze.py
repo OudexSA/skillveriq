@@ -338,7 +338,11 @@ def analyze(src: dict) -> dict:
             examples.append(path)
         if kind != "code":
             continue
-        if lang == "Python":
+        from .syntax import extract
+        parsed = extract(lang, text, path)
+        if parsed is not None:
+            api.extend(parsed)
+        elif lang == "Python":
             items, exp = python_api(rel, text)
             api += items
             exports |= exp

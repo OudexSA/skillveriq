@@ -25,7 +25,7 @@ DOC_EXT = {".md", ".mdx", ".rst", ".txt", ".adoc", ".markdown"}
 CODE_LANG = {
     ".py": "Python", ".pyi": "Python", ".js": "JavaScript", ".mjs": "JavaScript",
     ".cjs": "JavaScript", ".jsx": "JavaScript", ".ts": "TypeScript", ".tsx": "TypeScript",
-    ".go": "Go", ".rs": "Rust", ".java": "Java", ".kt": "Kotlin", ".rb": "Ruby",
+    ".go": "Go", ".rs": "Rust", ".java": "Java", ".cs": "C#", ".php": "PHP", ".kt": "Kotlin", ".rb": "Ruby",
     ".php": "PHP", ".c": "C", ".h": "C", ".cc": "C++", ".cpp": "C++", ".hpp": "C++",
     ".cs": "C#", ".swift": "Swift", ".sh": "Shell", ".bash": "Shell", ".lua": "Lua",
     ".ex": "Elixir", ".exs": "Elixir", ".scala": "Scala", ".dart": "Dart", ".zig": "Zig",
