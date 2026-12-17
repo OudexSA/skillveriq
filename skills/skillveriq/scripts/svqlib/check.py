@@ -378,8 +378,12 @@ def check_python(code, at, corpus, rep):
             node = node.func if isinstance(node, ast.Call) else node.value
         return node.id if isinstance(node, ast.Name) else None
 
+    from .resolve import resolve
+    handled = resolve(tree, at, corpus, rep, other)
     called = {id(n.func) for n in ast.walk(tree) if isinstance(n, ast.Call)}
     for node in ast.walk(tree):
+        if id(node) in handled:
+            continue
         if isinstance(node, ast.Attribute) and root(node) not in other and node.attr not in PY_BUILTIN | local:
             if id(node) in called:
                 rep.claim_name(corpus, node.attr, at(node.lineno - 1), "method")
@@ -414,8 +418,9 @@ def check_config(code, at, corpus, rep):
                       f"config key `{key}` is not in the repository", "warning")
 
 
-def check_grounding(skill: Path, root: Path, rep: Report, own: set, source: str = "", allow=()):
+def check_grounding(skill: Path, root: Path, rep: Report, own: set, source: str = "", allow=(), api=()):
     corpus = Corpus(root)
+    corpus.api = api
     corpus.words |= set(allow)
     corpus.code |= set(allow)
     for item in allow:
@@ -474,7 +479,7 @@ def check(skill: str, evidence=None, allow=()) -> Report:
                 own |= {m["name"], m["name"].rsplit("/", 1)[-1], m["name"].replace("-", "_")}
         own.add((evidence["source"]["source"] or "").rstrip("/").rsplit("/", 1)[-1])
         check_grounding(folder, Path(evidence["source"]["root"]), rep, own,
-                        evidence["source"]["source"] or "", allow)
+                        evidence["source"]["source"] or "", allow, evidence.get("api", []))
     return rep
 
 

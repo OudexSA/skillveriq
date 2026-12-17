@@ -195,6 +195,8 @@ def python_api(rel: Path, text: str) -> tuple:
             continue
         init = next((n for n in node.body if isinstance(n, funcs) and n.name == "__init__"), None)
         items.append({"name": node.name, "at": where, "doc": doc,
+                      "bases": [ast.unparse(b).split("[")[0].split(".")[-1] for b in node.bases],
+                      "dynamic": any(getattr(n, "name", "") == "__getattr__" for n in node.body),
                       "sig": f"class {node.name}" + (_sig(init).replace(" -> None", "") if init else "")})
         for sub in node.body:
             if isinstance(sub, funcs) and not sub.name.startswith("_") and not overload(sub):
