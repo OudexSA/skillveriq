@@ -1,0 +1,7 @@
+[
+  {
+    "id": "artemis-android",
+    "prompt": "What is the Google ARTEMIS MCP tool for inspecting a captured task trace? Answer only the tool name.",
+    "accept": "mobile_inspect_trace"
+  }
+]

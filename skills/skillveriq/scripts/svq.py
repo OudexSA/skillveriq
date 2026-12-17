@@ -112,6 +112,14 @@ def main(argv=None) -> int:
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
 
+    from svqlib import evaluate
+    s = sub.add_parser("eval", help="send reviewed tasks and skill text to agent CLIs")
+    s.add_argument("skill")
+    s.add_argument("tasks")
+    s.add_argument("--provider", choices=["claude", "codex", "both"], default="both")
+    s.add_argument("--repeats", type=int, default=3)
+    s.set_defaults(run=evaluate.command)
+
     s = sub.add_parser("fetch", help="download a repository and extract evidence")
     s.add_argument("source", help="owner/repo, https link (also /tree/branch/folder), git@host:path, or folder")
     s.add_argument("--ref", help="branch, tag, commit, or `release` for the newest stable version tag")

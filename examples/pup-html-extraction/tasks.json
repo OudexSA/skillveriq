@@ -1,0 +1,7 @@
+[
+  {
+    "id": "pup-html-extraction",
+    "prompt": "Which single short option prevents pup from escaping ampersands? Answer only the flag.",
+    "accept": "-p"
+  }
+]

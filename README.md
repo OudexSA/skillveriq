@@ -23,6 +23,10 @@ The default installs for Claude Code and Codex. Select one target with `--agent 
 
 From the checkout run `python skills/skillveriq/scripts/studio.py web` and open the printed loopback URL. Create a draft from a local directory, complete it with your agent, audit it and install in the project. Try [Google ARTEMIS](examples/artemis-android/SKILL.md) as an example.
 
+### Paired evaluation
+
+Run `svq eval examples/tinydb-json-database examples/tinydb-json-database/tasks.json` with authenticated Claude and Codex CLIs. Review inputs before sending them to providers. Each task runs three times per condition in fresh directories. The treatment includes SKILL.md in the prompt. The grader matches the entire answer against a case-insensitive regular expression. Times and tokens are totals over completed trials. Missing results are excluded. These are narrow recall tests.
+
 ### How it works
 
 

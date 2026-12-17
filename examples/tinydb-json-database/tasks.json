@@ -1,0 +1,7 @@
+[
+  {
+    "id": "tinydb-json-database",
+    "prompt": "In TinyDB 4.9, what exception does table.remove() with no arguments raise? Answer only the exception class.",
+    "accept": "RuntimeError"
+  }
+]
