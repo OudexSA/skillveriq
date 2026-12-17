@@ -1,0 +1,4 @@
+interface:
+  display_name: "pup HTML extraction"
+  short_description: "Pull text, links and JSON from HTML with pup"
+  default_prompt: "Use $pup-html-extraction to extract the links and titles from this HTML: "

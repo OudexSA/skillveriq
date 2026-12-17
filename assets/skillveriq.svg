@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="244" viewBox="0 0 1000 244" role="img" aria-label="SkillVeriq — Check agent skills against source code">
+<rect width="1000" height="244" rx="24" fill="#0c1220"/>
+<g stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M109 72L59 122L109 172M188 72L238 122L188 172" stroke="#778aff"/>
+<path d="M105 119L140 154L195 86" stroke="#63e5bf"/></g>
+<g font-family="Segoe UI,Arial,sans-serif"><text x="285" y="134" font-size="90" font-weight="700" fill="#f5f7ff">Skill<tspan fill="#63e5bf">Veriq</tspan></text>
+<text x="290" y="184" font-size="26" fill="#b2c3da">Check agent skills against source code.</text></g></svg>

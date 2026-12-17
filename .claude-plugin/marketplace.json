@@ -1,0 +1,12 @@
+{
+  "name": "skillveriq",
+  "description": "Turn any Git repository into a source-verified skill.",
+  "owner": { "name": "Soheyb Aouadi" },
+  "plugins": [
+    {
+      "name": "skillveriq",
+      "source": "./",
+      "description": "Turn any Git repository into a source-verified skill for Claude Code and Codex."
+    }
+  ]
+}

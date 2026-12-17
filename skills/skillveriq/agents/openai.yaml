@@ -1,0 +1,4 @@
+interface:
+  display_name: "SkillVeriq"
+  short_description: "Turn a Git repository into a verified skill"
+  default_prompt: "Use $skillveriq to make a skill from this repository and install it: "

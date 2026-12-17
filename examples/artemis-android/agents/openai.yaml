@@ -1,0 +1,4 @@
+interface:
+  display_name: "ARTEMIS Android"
+  short_description: "Check Android devices and run authorized UI tests"
+  default_prompt: "Use $artemis-android to diagnose my test device."

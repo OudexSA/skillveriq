@@ -1,0 +1,4 @@
+interface:
+  display_name: "TinyDB JSON database"
+  short_description: "Store and query JSON documents with TinyDB 4"
+  default_prompt: "Use $tinydb-json-database to save and query this data in a JSON file: "
