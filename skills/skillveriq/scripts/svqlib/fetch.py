@@ -131,8 +131,9 @@ def fetch(source: str, ref: str | None = None, subdir: str = "", out: str | None
         if since:
             git(["fetch", "-q", "--depth", "1", "--no-tags", "origin", since],
                 cwd=repo, timeout=900)
+            info["previous"] = git(["rev-parse", "FETCH_HEAD"], cwd=repo).strip()
             diff = git(["diff", "--no-ext-diff", "--no-textconv", "--stat=160",
-                        "--summary", since, "HEAD", "--", subdir or "."], cwd=repo)
+                        "--summary", info["previous"], "HEAD", "--", subdir or "."], cwd=repo)
             (work / "changes.txt").write_text(diff or "no changes\n", encoding="utf-8")
             info["changes"] = str(work / "changes.txt")
 

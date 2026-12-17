@@ -114,4 +114,4 @@ svq fetch SOURCE --ref release --since OLD_COMMIT   # writes changes.txt
 svq uninstall NAME                                  # moves it to the backup folder
 ```
 
-To update, read `changes.txt`, change only the affected parts of a copy of the installed skill, set `ref`, `commit` and `version` in its metadata, then repeat steps 4 to 6. Keep improvements that the user made by hand.
+Add `--skill PATH` to fetch with `--since` to review api-changes.json and candidate skill lines. Confirm each name match in context. To update, read `changes.txt`, change only the affected parts of a copy of the installed skill, set `ref`, `commit` and `version` in its metadata, then repeat steps 4 to 6. Keep improvements that the user made by hand.

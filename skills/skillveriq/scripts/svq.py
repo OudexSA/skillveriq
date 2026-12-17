@@ -38,6 +38,10 @@ def cmd_fetch(a):
     if src.get("latest_tag") and not src.get("is_release"):
         print(f"NOTE: this is not the released version {src['latest_tag']}. If users install a package, "
               "fetch again with --ref release so that the skill matches what they get.")
+    if a.since:
+        from svqlib.changes import report
+        src.setdefault("previous", a.since)
+        print("API changes:", report(src, ev, a.skill))
     if src.get("changes"):
         print(f"changes since {a.since[:12]}: {src['changes']}")
     if ev["existing_skills"]:
@@ -133,6 +137,7 @@ def main(argv=None) -> int:
     s.add_argument("--subdir", default="", help="only this folder (for monorepos)")
     s.add_argument("--out", help="work folder (default: a new temporary folder)")
     s.add_argument("--since", help="also list what changed since this commit")
+    s.add_argument("--skill", help="locate affected lines when using --since")
     s.set_defaults(run=cmd_fetch)
 
     s = sub.add_parser("scaffold", help="create the skill folder with its provenance filled in")
