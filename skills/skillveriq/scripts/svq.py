@@ -112,6 +112,13 @@ def main(argv=None) -> int:
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
 
+    from svqlib import runner
+    s = sub.add_parser("run", help="run reviewed examples in offline containers")
+    s.add_argument("skill")
+    s.add_argument("--package", required=True)
+    s.add_argument("--approve", action="store_true", help="approve install and container execution")
+    s.set_defaults(run=runner.command)
+
     from svqlib import evaluate
     s = sub.add_parser("eval", help="send reviewed tasks and skill text to agent CLIs")
     s.add_argument("skill")

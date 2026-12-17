@@ -27,6 +27,10 @@ From the checkout run `python skills/skillveriq/scripts/studio.py web` and open 
 
 Run `svq eval examples/tinydb-json-database examples/tinydb-json-database/tasks.json` with authenticated Claude and Codex CLIs. Review inputs before sending them to providers. Each task runs three times per condition in fresh directories. The treatment includes SKILL.md in the prompt. The grader matches the entire answer against a case-insensitive regular expression. Times and tokens are totals over completed trials. Missing results are excluded. These are narrow recall tests.
 
+### Isolated examples
+
+Review the package, pinned version and blocks first. Run `svq run examples/tinydb-json-database --package tinydb --approve` only with consent. The Docker build installs a pinned wheel or pup binary. Each executable block starts fresh without network, host mounts or root. Installation snippets are skipped. A venv isolates packages only and is not a security boundary.
+
 ### How it works
 
 

@@ -23,7 +23,8 @@ Run `pup --version`. If it is missing, use the system's package manager or a bin
 ## Common jobs
 
 ```bash
-curl -sL "$URL" -o page.html                       # save once, then experiment
+printf '%s' '<h2 class="title"><a href="/news">News</a></h2>' > page.html
+test "$(pup -f page.html -p 'h2.title a attr{href}')" = "/news"
 pup -f page.html -n 'table.results tr'             # how many elements match?
 pup -f page.html -p 'h2.title a attr{href}'        # one attribute per line
 pup -f page.html -p 'h2.title a text{}'            # text, one line per text node

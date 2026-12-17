@@ -1,0 +1,19 @@
+name: Approved isolated examples
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  examples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { skill: tinydb-json-database, package: tinydb }
+          - { skill: pup-html-extraction, package: pup }
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python3 skills/skillveriq/scripts/svq.py run examples/${{ matrix.skill }} --package ${{ matrix.package }} --approve

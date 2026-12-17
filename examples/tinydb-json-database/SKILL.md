@@ -54,7 +54,11 @@ with TinyDB("db.json", create_dirs=True, indent=2, ensure_ascii=False, encoding=
 ## Write
 
 ```python
+from tinydb import TinyDB, Query
 from tinydb.operations import delete, increment
+
+db = TinyDB("write-example.json")
+User = Query()
 
 db.insert_multiple([{"name": "Bo", "age": 20}, {"name": "Cy", "age": 40}])
 db.update({"active": True}, User.age >= 18)
@@ -62,6 +66,8 @@ db.update(increment("age"), User.name == "Bo")
 db.update(delete("active"), User.name == "Cy")
 db.upsert({"name": "Di", "age": 5}, User.name == "Di")
 db.remove(User.name == "Cy")
+assert db.get(User.name == "Bo")["age"] == 21
+db.close()
 ```
 
 Each returns the affected document IDs. Read an ID from `doc.doc_id`, and use it as `db.get(doc_id=1)`, `db.update({...}, doc_ids=[1])` or `db.remove(doc_ids=[1])`.
