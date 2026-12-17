@@ -55,7 +55,7 @@ def cmd_check(a):
     rep = check_mod.check(a.skill, ev, a.allow)
     if a.json:
         print(json.dumps({"errors": rep.errors, "warnings": rep.warnings, "claims": rep.claims,
-                          "proven": rep.proven}, indent=1, ensure_ascii=False))
+                          "proven": rep.proven, "sections": rep.coverage()}, indent=1, ensure_ascii=False))
     else:
         print(check_mod.render(rep, bool(ev)))
     return 1 if rep.errors or (a.strict and rep.warnings) else 0

@@ -99,14 +99,31 @@ class Report:
     def __init__(self):
         self.errors, self.warnings = [], []
         self.claims = self.proven = 0
+        self.area = "format"
+        self.sections = {k: dict(checked=0, skipped=0, failed=0, warnings=0)
+                         for k in ("format", "safety", "names", "signatures", "behavior", "runtime")}
+
+    def count(self, key, skipped=False):
+        self.sections[key]["skipped" if skipped else "checked"] += 1
+
+    def coverage(self):
+        result = {}
+        for key, values in self.sections.items():
+            done = values["checked"]
+            total = done + values["skipped"]
+            result[key] = dict(values, percent=round(done * 100 / total, 1) if total else None)
+        return result
 
     def add(self, level: str, where: str, message: str):
         item = {"at": where, "message": message}
         bucket = self.errors if level == "error" else self.warnings
         if item not in bucket:
             bucket.append(item)
+            self.sections[self.area]["failed" if level == "error" else "warnings"] += 1
 
     def claim(self, ok, where: str, message: str, level: str = "error"):
+        self.area = "signatures" if message.startswith("signature ") else "names"
+        self.count(self.area)
         self.claims += 1
         if ok:
             self.proven += 1
@@ -469,11 +486,20 @@ def check_grounding(skill: Path, root: Path, rep: Report, own: set, source: str 
 def check(skill: str, evidence=None, allow=()) -> Report:
     rep = Report()
     folder = Path(skill)
+    rep.count("format")
     if check_form(folder, rep, bool(evidence)) is None:
         return rep
+    rep.area = "safety"
+    rep.count("safety")
     check_content(folder, rep)
+    rep.area = "behavior"
     from .claims import verify
     verify(folder, evidence["source"] if evidence else None, rep)
+    rep.area = "runtime"
+    for lang, _, _ in blocks((folder / "SKILL.md").read_text(encoding="utf8")):
+        if lang != "inline":
+            rep.count("runtime", True)
+    rep.area = "names"
     if evidence:
         own = {b for m in evidence["manifests"] for b in m["bins"]}
         for m in evidence["manifests"]:
@@ -489,6 +515,11 @@ def render(rep: Report, grounded: bool) -> str:
     out = []
     for label, items in (("ERROR", rep.errors), ("warning", rep.warnings)):
         out += [f"{label:7} {i['at']}: {i['message']}" for i in items]
+    for area, stats in rep.coverage().items():
+        pct = stats["percent"]
+        out.append(f"{area}: {stats['checked']} checked, {stats['skipped']} skipped, "
+                   + ("not assessed" if pct is None else f"{pct}% coverage")
+                   + f", {stats['failed']} errors, {stats['warnings']} warnings")
     if grounded:
         out.append(f"grounding: {rep.proven} of {rep.claims} checkable claims found in the repository")
     out.append(f"{'FAILED' if rep.errors else 'PASSED'}: {len(rep.errors)} errors, {len(rep.warnings)} warnings")

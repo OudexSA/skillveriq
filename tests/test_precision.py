@@ -37,6 +37,12 @@ class Precision(Case):
             path.write_text(json.dumps([{**row, field: value}]))
             self.assertTrue(check.check(draft, ev).errors)
 
+    def test_coverage(self):
+        r = self.verify("db = Dynamic(); db.split()", "class Dynamic:\n def __getattr__(self, k): pass")
+        self.assertEqual(r.coverage()["runtime"]["percent"], 0)
+        self.assertGreater(r.coverage()["signatures"]["skipped"], 0)
+        self.assertEqual(len(r.coverage()), 6)
+
     def test_dynamic(self):
         r = self.verify("db = Dynamic(); db.search(1)", "class Dynamic:\n def __getattr__(self, k): pass")
         self.assertIn("unresolved", str(r.warnings))

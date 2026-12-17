@@ -29,6 +29,7 @@ def audit(skill, work=""):
     if evidence:
         local(evidence["source"]["root"])
     rep = check.check(str(folder), evidence)
+    rep.area = "safety"
     for f in folder.rglob("*"):
         if f.is_symlink() or getattr(f, "is_junction", lambda: False)():
             rep.add("error", f.name, "Linked content")
@@ -43,9 +44,8 @@ def audit(skill, work=""):
         ]:
             if re.search(pattern, text):
                 rep.add("warning", str(f.relative_to(folder)), label)
-    score = 0 if rep.errors else max(0, 60 - 5 * len(rep.warnings)) + (
-        round(40 * rep.proven / rep.claims) if rep.claims else 0)
-    return dict(score=score, **vars(rep))
+    return dict(errors=rep.errors, warnings=rep.warnings, sections=rep.coverage(),
+                claims=rep.claims, proven=rep.proven)
 
 
 def draft(repo, name):

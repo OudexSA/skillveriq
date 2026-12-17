@@ -38,7 +38,7 @@ class Studio(unittest.TestCase):
     def test_draft(self):
         result = studio.draft(self.folder.name, "demo")
         self.assertTrue((self.root / result["work"] / "brief.md").exists())
-        self.assertEqual(studio.audit(**dict(skill=result["skill"], work=result["work"]))["score"], 0)
+        self.assertTrue(studio.audit(result["skill"], result["work"])["errors"])
 
     def test_merge(self):
         import shutil

@@ -29,7 +29,7 @@ python skills/skillveriq/scripts/studio.py audit drafts/demo/skill/demo drafts/d
 python skills/skillveriq/scripts/studio.py merge original edited upstream result
 ```
 
-Any error sets the score to zero. Otherwise start at 60, subtract five per warning down to zero and add the rounded fraction of matched claims times 40. Without checkable evidence the maximum is 60. The optional scanner flags selected prompt injection, private keys and download-to-shell patterns in files up to 2 MB. Review scripts manually.
+Reports split format, safety, names, signatures, behavior and runtime. Coverage counts detected checks attempted, including failures. Unknown totals are unassessed.
 
 Keep a pristine original alongside your edited copy. Generate an incoming skill from the updated source. Merge the three into a fresh directory. Git handles concurrent line edits. A content conflict stops the operation before writing results. Review the diff and run audit with fresh evidence before installing.
 

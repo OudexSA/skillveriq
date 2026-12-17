@@ -39,6 +39,8 @@ def resolve(tree, at, corpus, rep, other):
         return None
 
     def unresolved(where, name):
+        rep.area = "signatures"
+        rep.count("signatures", True)
         rep.add("warning", where, f"غير محسوم (unresolved): {name}")
 
     def validate(node, item, where):

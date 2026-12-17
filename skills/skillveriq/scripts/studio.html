@@ -5,10 +5,10 @@
 <header><h2><span>✓</span> SkillVeriq</h2><span>LOCAL STUDIO</span></header>
 <main><section><h3>Build a skill</h3><p>Use paths relative to the folder where Studio started.</p>
 <form id="draft"><label>Local repository<input name="repo" required placeholder="projects/tinydb"></label><label>Skill name<input name="name" required placeholder="tinydb-json"></label><button>Create editable draft</button></form>
-<form id="audit"><label>Skill directory<input name="skill" required></label><label>Evidence directory (optional)<input name="work"></label><button>Audit and score</button></form>
+<form id="audit"><label>Skill directory<input name="skill" required></label><label>Evidence directory (optional)<input name="work"></label><button>Inspect coverage</button></form>
 <details><summary>Install in this project</summary><form id="deploy"><label>Reviewed skill directory<input name="skill" required></label><select name="agent"><option>codex</option><option>claude</option><option>cursor</option><option>gemini</option><option>antigravity</option></select><button>Install without overwriting</button></form></details>
 <details><summary>Merge an update</summary><form id="merge"><label>Original<input name="base" required></label><label>Your edited copy<input name="current" required></label><label>New version<input name="incoming" required></label><label>New output directory<input name="output" required></label><button>Prepare merge</button></form></details></section>
-<section><h3>Workspace</h3><form id="inventory"><button>List project skills</button></form><pre aria-live="polite">Ready for a local repository.</pre><p>Source matches contribute up to 40 points. An error sets the score to zero. Review every warning before installing.</p></section></main>
+<section><h3>Workspace</h3><form id="inventory"><button>List project skills</button></form><pre aria-live="polite">Ready for a local repository.</pre><p>Coverage measures checks performed. Unexecuted examples remain untested. Review every warning before installing.</p></section></main>
 <script>
 for(const form of document.forms) form.onsubmit=async event=>{
  event.preventDefault()

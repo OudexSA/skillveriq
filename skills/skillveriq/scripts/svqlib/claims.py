@@ -48,5 +48,6 @@ def verify(folder, source, report):
             except (SVQError, ValueError, TypeError, KeyError) as exc:
                 report.add("error", where, str(exc))
     for line, claim in warnings_in(text):
+        report.count("behavior", claim not in verified)
         if claim not in verified:
             report.add("warning", f"SKILL.md:{line}", "غير مثبت (unverified): " + claim[:100])
