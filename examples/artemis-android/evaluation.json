@@ -1,0 +1,134 @@
+[
+  {
+    "agent": "claude",
+    "summary": {
+      "without": {
+        "completed": 0,
+        "planned": 3,
+        "success": null,
+        "seconds": null,
+        "tokens": null
+      },
+      "with": {
+        "completed": 0,
+        "planned": 3,
+        "success": null,
+        "seconds": null,
+        "tokens": null
+      }
+    },
+    "trials": [
+      {
+        "status": "unavailable",
+        "task": "artemis-android",
+        "repeat": 1,
+        "skill": false
+      },
+      {
+        "status": "unavailable",
+        "task": "artemis-android",
+        "repeat": 1,
+        "skill": true
+      },
+      {
+        "status": "unavailable",
+        "task": "artemis-android",
+        "repeat": 2,
+        "skill": true
+      },
+      {
+        "status": "unavailable",
+        "task": "artemis-android",
+        "repeat": 2,
+        "skill": false
+      },
+      {
+        "status": "unavailable",
+        "task": "artemis-android",
+        "repeat": 3,
+        "skill": false
+      },
+      {
+        "status": "unavailable",
+        "task": "artemis-android",
+        "repeat": 3,
+        "skill": true
+      }
+    ]
+  },
+  {
+    "agent": "codex",
+    "summary": {
+      "without": {
+        "completed": 3,
+        "planned": 3,
+        "success": 0.0,
+        "seconds": 98.469,
+        "tokens": 43202
+      },
+      "with": {
+        "completed": 3,
+        "planned": 3,
+        "success": 1.0,
+        "seconds": 87.592,
+        "tokens": 43677
+      }
+    },
+    "trials": [
+      {
+        "status": "ok",
+        "tokens": 17595,
+        "seconds": 44.668,
+        "passed": false,
+        "task": "artemis-android",
+        "repeat": 1,
+        "skill": false
+      },
+      {
+        "status": "ok",
+        "tokens": 12949,
+        "seconds": 22.679,
+        "passed": true,
+        "task": "artemis-android",
+        "repeat": 1,
+        "skill": true
+      },
+      {
+        "status": "ok",
+        "tokens": 12948,
+        "seconds": 22.895,
+        "passed": true,
+        "task": "artemis-android",
+        "repeat": 2,
+        "skill": true
+      },
+      {
+        "status": "ok",
+        "tokens": 12749,
+        "seconds": 28.486,
+        "passed": false,
+        "task": "artemis-android",
+        "repeat": 2,
+        "skill": false
+      },
+      {
+        "status": "ok",
+        "tokens": 12858,
+        "seconds": 25.315,
+        "passed": false,
+        "task": "artemis-android",
+        "repeat": 3,
+        "skill": false
+      },
+      {
+        "status": "ok",
+        "tokens": 17780,
+        "seconds": 42.018,
+        "passed": true,
+        "task": "artemis-android",
+        "repeat": 3,
+        "skill": true
+      }
+    ]
+  }
+]

@@ -73,7 +73,29 @@ def cmd_check(a):
 
 
 def agents_of(a):
-    return install_mod.AGENTS if a.agent == "both" else (a.agent,)
+    selected = {}
+    for group in a.agent or ["both"]:
+        targets = {"both": install_mod.AGENTS, "all": (*install_mod.AGENTS, *install_mod.EXTRA)}
+        for name in targets.get(group, (group,)):
+            directory = install_mod.skills_dir(name, a.scope, a.project).resolve()
+            selected.setdefault(directory, name)
+    return list(selected.values())
+
+
+def doctor(a):
+    import shutil
+    import os
+    git = shutil.which("git")
+    print("Python", sys.version.split()[0], sys.executable)
+    print("Git", git or "missing")
+    failed = not git or sys.version_info < (3, 9)
+    for agent in (*install_mod.AGENTS, *install_mod.EXTRA):
+        folder = install_mod.skills_dir(agent, a.scope, a.project)
+        existing = next(p for p in (folder, *folder.parents) if p.exists())
+        writable = existing.is_dir() and os.access(existing, os.W_OK)
+        failed |= not writable
+        print(agent, folder, "writable" if writable else "unavailable")
+    return int(failed)
 
 
 def cmd_install(a):
@@ -102,6 +124,13 @@ def cmd_list(a):
 
 
 def cmd_uninstall(a):
+    if not a.agent:
+        for name in install_mod.EXTRA:
+            folder = install_mod.skills_dir(name, a.scope, a.project)
+            if folder in [install_mod.skills_dir(n, a.scope, a.project) for n in install_mod.AGENTS]:
+                continue
+            if (folder / a.name / "SKILL.md").is_file():
+                print(f"warning: copy remains in {name}. Use --agent {name} to remove it.")
     rows = install_mod.uninstall(a.name, agents_of(a), a.scope, a.project)
     for r in rows:
         print(f"{r['agent']:6} removed {r['path']}  (backup: {r['backup']})")
@@ -165,9 +194,13 @@ def main(argv=None) -> int:
         s.add_argument("--scope", choices=("user", "project"), default="user")
         s.add_argument("--project", default=".", help="project folder for --scope project")
 
-    s = sub.add_parser("install", help="install into Claude Code, Codex or both")
+    s = sub.add_parser("doctor", help="check Python, Git and agent directories")
+    where(s)
+    s.set_defaults(run=doctor)
+
+    s = sub.add_parser("install", help="install into one or more agent directories")
     s.add_argument("skill")
-    s.add_argument("--agent", choices=(*install_mod.AGENTS, *install_mod.EXTRA, "both"), default="both")
+    s.add_argument("--agent", choices=(*install_mod.AGENTS, *install_mod.EXTRA, "both", "all"), action="append")
     where(s)
     s.add_argument("--force", action="store_true", help="replace a different version, keeping a backup")
     s.add_argument("--dry-run", action="store_true")
@@ -181,7 +214,7 @@ def main(argv=None) -> int:
 
     s = sub.add_parser("uninstall", help="move an installed skill to the backup folder")
     s.add_argument("name")
-    s.add_argument("--agent", choices=(*install_mod.AGENTS, *install_mod.EXTRA, "both"), default="both")
+    s.add_argument("--agent", choices=(*install_mod.AGENTS, *install_mod.EXTRA, "both", "all"), action="append")
     where(s)
     s.set_defaults(run=cmd_uninstall)
 

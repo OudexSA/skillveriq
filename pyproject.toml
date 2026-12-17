@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skillveriq"
+version = "1.1.0"
+description = "Check agent skills against pinned Git sources"
+authors = [{name = "Soheyb Aouadi"}]
+license = "MIT"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+syntax = ["tree-sitter>=0.23", "tree-sitter-javascript", "tree-sitter-typescript", "tree-sitter-go", "tree-sitter-rust", "tree-sitter-java", "tree-sitter-c-sharp", "tree-sitter-php"]
+
+[project.urls]
+Repository = "https://github.com/OudexSA/skillveriq"
+
+[project.scripts]
+svq = "svq:main"
+
+[tool.setuptools]
+package-dir = {"" = "skills/skillveriq/scripts"}
+packages = ["svqlib"]
+py-modules = ["svq"]

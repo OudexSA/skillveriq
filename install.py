@@ -2,7 +2,7 @@
 """Install skillveriq itself into Claude Code and Codex.
 
     python3 install.py                     both agents, for this user
-    python3 install.py --agent codex       or: claude
+    python3 install.py --agent codex       repeat for another target, or use --agent all
     python3 install.py --scope project --project PATH
     python3 install.py --force             replace an older version (a backup is kept)
 """

@@ -4,17 +4,22 @@
 
 # SkillVeriq
 
-**حوّل مستودعات البرمجة إلى مهارات للوكلاء، وتحقّق من أمثلتها بمقارنتها بالكود المصدري.** تطوير [Soheyb Aouadi](https://github.com/soheyb-aouadi) برخصة MIT.
+**حوّل مستودعات البرمجة إلى مهارات للوكلاء، وتحقّق من أمثلتها بمقارنتها بالكود المصدري.** تطوير [Soheyb Aouadi](https://github.com/OudexSA) برخصة MIT.
 
 ### البدء السريع
 
-باستخدام Git وPython 3.9 أو أحدث، نفّذ هذا الأمر مرة واحدة في Bash أو PowerShell 7 من مجلد لا يحتوي على نسخة سابقة.
+باستخدام Git وPython 3.9 أو أحدث، نفّذ الأمرين بالترتيب في Bash أو PowerShell 5.1+ من مجلد لا يحتوي على نسخة سابقة.
 
 ```sh
-git clone https://github.com/soheyb-aouadi/skillveriq.git && python skillveriq/install.py
+git clone https://github.com/OudexSA/skillveriq.git
+python skillveriq/install.py
 ```
 
-يستهدف التثبيت الافتراضي Claude Code وCodex. يمكنك اختيار هدف إضافي بإلحاق خيار واحد مثل `--agent cursor` أو `--agent gemini` أو `--agent antigravity`.
+يستهدف التثبيت الافتراضي Claude Code وCodex. يُثبّت الخيار الواحد المهارة في هدف واحد فقط، مثل `--agent cursor` أو `--agent gemini` أو `--agent antigravity`.
+
+الخيار `--agent cursor` يثبّت في Cursor وحده. كرّر الخيار مثل `python install.py --agent claude --agent cursor` من داخل المشروع، أو استخدم `--agent all` لجميع الأهداف. شغّل `python skills/skillveriq/scripts/svq.py doctor` لفحص البيئة.
+
+يمكن تشغيل الأداة دون حساب PyPI من خلال `uvx --from git+https://github.com/OudexSA/skillveriq.git svq doctor`. يتوفّر [تقرير التقييم الفعلي](README.md#measured-results) بالإنجليزية.
 
 ### لوحة التحكم
 
@@ -43,7 +48,7 @@ git clone https://github.com/soheyb-aouadi/skillveriq.git && python skillveriq/i
 | تجربة مهام حقيقية وتشغيل الأمثلة | الوكيل |
 | التثبيت للوكيلين مع نسخ احتياطية، وكشف التحديثات، والإزالة | السكربت |
 
-في مجلد [examples](examples/README.md) مثالان كاملان.
+في مجلد [examples](examples/README.md) ثلاثة أمثلة.
 
 ## التثبيت
 
@@ -52,7 +57,7 @@ git clone https://github.com/soheyb-aouadi/skillveriq.git && python skillveriq/i
 </div>
 
 ```bash
-git clone https://github.com/soheyb-aouadi/skillveriq
+git clone https://github.com/OudexSA/skillveriq
 cd skillveriq
 python3 install.py            # --agent claude / --agent codex
 ```
@@ -72,8 +77,8 @@ python3 install.py            # --agent claude / --agent codex
 
 ## الأمان
 
-- يُعامَل كل مستودع على أنه غير موثوق: السكربتات لا تشغّل كوده أبدًا، وتُبلّغ عن أي نص يحاول توجيه الذكاء الاصطناعي بدل أن تطيعه.
-- تجربة الأداة تعني تشغيلها، ولذلك يُطلب من الوكيل أن يستأذنك أولًا وأن يستخدم بيئة معزولة.
+- يُعامَل كل مستودع على أنه غير موثوق: أدوات التحليل الساكن لا تشغّل كوده، وتُبلّغ عن أي نص يحاول توجيه الذكاء الاصطناعي بدل أن تطيعه.
+- تجربة الأداة تعني تشغيلها، ولذلك يُطلب من الوكيل أن يستأذنك أولًا وأن يستخدم حاوية معزولة دون شبكة بعد تثبيت الإصدار المحدد. لا تكفي بيئة venv وحدها.
 - لا يُستبدل إصدار مختلف إلا بالخيار `--force`، وتُنقل النسخ المستبدلة أو المحذوفة إلى `~/.skillveriq/backups`.
 - اقرأ المهارة قبل الاعتماد عليها، فالوكيل ينفّذ ما فيها.
 

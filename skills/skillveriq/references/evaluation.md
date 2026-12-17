@@ -31,12 +31,9 @@ Judge each one from the description alone, then from the name alone, since recen
 
 ## 3. Execution
 
-This runs third-party code, so get the user's agreement first. Use the published package rather than the clone, in a throwaway environment:
+Ask for explicit approval before running third-party examples. Use a disposable container with no host mounts or credentials. A venv alone is not a security boundary. For supported packages, review the recipe and use `svq run SKILL --package PACKAGE --approve`. The installation phase can access the network. Execution must have no network. Record skipped blocks honestly.
 
-```bash
-python3 -m venv "$(mktemp -d)/v"      # then its bin/pip install PACKAGE==VERSION
-npm install --prefix "$(mktemp -d)" PACKAGE@VERSION
-```
+For paired evaluation, review the public text and task file first. Use `svq eval SKILL TASKS.json` with authenticated CLIs and compare completed trials only.
 
 - Install the exact version that the skill is written for.
 - Run every block in the skill as written.

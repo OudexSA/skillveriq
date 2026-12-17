@@ -5,7 +5,7 @@ Two original examples and an [ARTEMIS guide](artemis-android/SKILL.md). The ARTE
 | Skill | Source | Checked against the source | Run |
 | --- | --- | --- | --- |
 | [tinydb-json-database](tinydb-json-database/SKILL.md) | `msiemens/tinydb` v4.9.0 | yes | yes: every code block and nearly every pitfall, on Python 3.13 |
-| [pup-html-extraction](pup-html-extraction/SKILL.md) | `ericchiang/pup` v0.4.0 | yes | no: written from the parser's source code only |
+| [pup-html-extraction](pup-html-extraction/SKILL.md) | `ericchiang/pup` v0.4.0 | yes | yes, offline HTML fixture in Docker |
 
 What the process found that a README summary would miss:
 

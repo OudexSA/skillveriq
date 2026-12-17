@@ -1,0 +1,134 @@
+[
+  {
+    "agent": "claude",
+    "summary": {
+      "without": {
+        "completed": 0,
+        "planned": 3,
+        "success": null,
+        "seconds": null,
+        "tokens": null
+      },
+      "with": {
+        "completed": 0,
+        "planned": 3,
+        "success": null,
+        "seconds": null,
+        "tokens": null
+      }
+    },
+    "trials": [
+      {
+        "status": "unavailable",
+        "task": "pup-html-extraction",
+        "repeat": 1,
+        "skill": false
+      },
+      {
+        "status": "unavailable",
+        "task": "pup-html-extraction",
+        "repeat": 1,
+        "skill": true
+      },
+      {
+        "status": "unavailable",
+        "task": "pup-html-extraction",
+        "repeat": 2,
+        "skill": true
+      },
+      {
+        "status": "unavailable",
+        "task": "pup-html-extraction",
+        "repeat": 2,
+        "skill": false
+      },
+      {
+        "status": "unavailable",
+        "task": "pup-html-extraction",
+        "repeat": 3,
+        "skill": false
+      },
+      {
+        "status": "unavailable",
+        "task": "pup-html-extraction",
+        "repeat": 3,
+        "skill": true
+      }
+    ]
+  },
+  {
+    "agent": "codex",
+    "summary": {
+      "without": {
+        "completed": 3,
+        "planned": 3,
+        "success": 1.0,
+        "seconds": 69.312,
+        "tokens": 38975
+      },
+      "with": {
+        "completed": 3,
+        "planned": 3,
+        "success": 1.0,
+        "seconds": 90.383,
+        "tokens": 46577
+      }
+    },
+    "trials": [
+      {
+        "status": "ok",
+        "tokens": 12980,
+        "seconds": 22.588,
+        "passed": true,
+        "task": "pup-html-extraction",
+        "repeat": 1,
+        "skill": false
+      },
+      {
+        "status": "ok",
+        "tokens": 13915,
+        "seconds": 24.061,
+        "passed": true,
+        "task": "pup-html-extraction",
+        "repeat": 1,
+        "skill": true
+      },
+      {
+        "status": "ok",
+        "tokens": 18747,
+        "seconds": 43.59,
+        "passed": true,
+        "task": "pup-html-extraction",
+        "repeat": 2,
+        "skill": true
+      },
+      {
+        "status": "ok",
+        "tokens": 12879,
+        "seconds": 22.826,
+        "passed": true,
+        "task": "pup-html-extraction",
+        "repeat": 2,
+        "skill": false
+      },
+      {
+        "status": "ok",
+        "tokens": 13116,
+        "seconds": 23.898,
+        "passed": true,
+        "task": "pup-html-extraction",
+        "repeat": 3,
+        "skill": false
+      },
+      {
+        "status": "ok",
+        "tokens": 13915,
+        "seconds": 22.732,
+        "passed": true,
+        "task": "pup-html-extraction",
+        "repeat": 3,
+        "skill": true
+      }
+    ]
+  }
+]

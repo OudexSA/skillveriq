@@ -1,0 +1,134 @@
+[
+  {
+    "agent": "claude",
+    "summary": {
+      "without": {
+        "completed": 0,
+        "planned": 3,
+        "success": null,
+        "seconds": null,
+        "tokens": null
+      },
+      "with": {
+        "completed": 0,
+        "planned": 3,
+        "success": null,
+        "seconds": null,
+        "tokens": null
+      }
+    },
+    "trials": [
+      {
+        "status": "unavailable",
+        "task": "tinydb-json-database",
+        "repeat": 1,
+        "skill": false
+      },
+      {
+        "status": "unavailable",
+        "task": "tinydb-json-database",
+        "repeat": 1,
+        "skill": true
+      },
+      {
+        "status": "unavailable",
+        "task": "tinydb-json-database",
+        "repeat": 2,
+        "skill": true
+      },
+      {
+        "status": "unavailable",
+        "task": "tinydb-json-database",
+        "repeat": 2,
+        "skill": false
+      },
+      {
+        "status": "unavailable",
+        "task": "tinydb-json-database",
+        "repeat": 3,
+        "skill": false
+      },
+      {
+        "status": "unavailable",
+        "task": "tinydb-json-database",
+        "repeat": 3,
+        "skill": true
+      }
+    ]
+  },
+  {
+    "agent": "codex",
+    "summary": {
+      "without": {
+        "completed": 3,
+        "planned": 3,
+        "success": 1.0,
+        "seconds": 93.602,
+        "tokens": 43131
+      },
+      "with": {
+        "completed": 3,
+        "planned": 3,
+        "success": 1.0,
+        "seconds": 91.799,
+        "tokens": 46984
+      }
+    },
+    "trials": [
+      {
+        "status": "ok",
+        "tokens": 12799,
+        "seconds": 23.069,
+        "passed": true,
+        "task": "tinydb-json-database",
+        "repeat": 1,
+        "skill": false
+      },
+      {
+        "status": "ok",
+        "tokens": 14039,
+        "seconds": 22.713,
+        "passed": true,
+        "task": "tinydb-json-database",
+        "repeat": 1,
+        "skill": true
+      },
+      {
+        "status": "ok",
+        "tokens": 18873,
+        "seconds": 45.06,
+        "passed": true,
+        "task": "tinydb-json-database",
+        "repeat": 2,
+        "skill": true
+      },
+      {
+        "status": "ok",
+        "tokens": 17617,
+        "seconds": 46.23,
+        "passed": true,
+        "task": "tinydb-json-database",
+        "repeat": 2,
+        "skill": false
+      },
+      {
+        "status": "ok",
+        "tokens": 12715,
+        "seconds": 24.303,
+        "passed": true,
+        "task": "tinydb-json-database",
+        "repeat": 3,
+        "skill": false
+      },
+      {
+        "status": "ok",
+        "tokens": 14072,
+        "seconds": 24.026,
+        "passed": true,
+        "task": "tinydb-json-database",
+        "repeat": 3,
+        "skill": true
+      }
+    ]
+  }
+]

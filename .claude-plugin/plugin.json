@@ -1,6 +1,6 @@
 {
   "name": "skillveriq",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Turn any Git repository into a source-verified skill for Claude Code and Codex.",
   "author": { "name": "Soheyb Aouadi" },
   "license": "MIT",
