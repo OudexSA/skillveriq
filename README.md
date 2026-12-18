@@ -1,4 +1,4 @@
-![SkillVeriq](assets/skillveriq.svg)
+![SkillVeriq](./assets/skillveriq.svg?v=2)
 
 [![CI](https://github.com/OudexSA/skillveriq/actions/workflows/ci.yml/badge.svg)](https://github.com/OudexSA/skillveriq/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.9%2B-4455aa)
