@@ -4,19 +4,30 @@
   <title id="title">SkillVeriq</title>
   <desc id="desc">Check agent skills against source code.</desc>
 
-  <rect width="1000" height="244" rx="20" fill="#f6f3e9"/>
+  <style>
+    .name { fill: #1f2328; }
+    .tagline { fill: #59636e; }
+    .icon-border { stroke: #183c34; }
+
+    @media (prefers-color-scheme: dark) {
+      .name { fill: #f0f6fc; }
+      .tagline { fill: #b1bac4; }
+      .icon-border { stroke: #527867; }
+    }
+  </style>
 
   <g transform="translate(58 49)">
-    <rect width="146" height="146" rx="34" fill="#183c34"/>
+    <rect class="icon-border" x="1" y="1" width="144" height="144"
+          rx="33" fill="#183c34" stroke-width="2"/>
     <path d="M18 68h27l18 30 29-48h27l-46 76H52z" fill="#e5f2c4"/>
     <path d="M101 34l9-15h27l-9 15z" fill="#ffab64"/>
   </g>
 
-  <text x="251" y="141" fill="#183c34"
+  <text class="name" x="251" y="141"
         font-family="DejaVu Sans, Arial, sans-serif"
         font-size="96" font-weight="700" letter-spacing="-5">SkillVeriq</text>
 
-  <text x="256" y="188" fill="#465d51"
+  <text class="tagline" x="256" y="188"
         font-family="DejaVu Sans Mono, Consolas, monospace"
         font-size="22">Check agent skills against source code.</text>
 </svg>
