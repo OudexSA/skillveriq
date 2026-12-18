@@ -1,7 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="244" viewBox="0 0 1000 244" role="img" aria-label="SkillVeriq — Check agent skills against source code">
-<rect width="1000" height="244" rx="24" fill="#0c1220"/>
-<g stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none">
-<path d="M109 72L59 122L109 172M188 72L238 122L188 172" stroke="#778aff"/>
-<path d="M105 119L140 154L195 86" stroke="#63e5bf"/></g>
-<g font-family="Segoe UI,Arial,sans-serif"><text x="285" y="134" font-size="90" font-weight="700" fill="#f5f7ff">Skill<tspan fill="#63e5bf">Veriq</tspan></text>
-<text x="290" y="184" font-size="26" fill="#b2c3da">Check agent skills against source code.</text></g></svg>
+```svg
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1000" height="244" viewBox="0 0 1000 244"
+     role="img" aria-labelledby="title desc">
+  <title id="title">SkillVeriq</title>
+  <desc id="desc">Check agent skills against source code.</desc>
+
+  <rect width="1000" height="244" rx="20" fill="#f6f3e9"/>
+
+  <g transform="translate(58 49)">
+    <rect width="146" height="146" rx="34" fill="#183c34"/>
+    <path d="M18 68h27l18 30 29-48h27l-46 76H52z" fill="#e5f2c4"/>
+    <path d="M101 34l9-15h27l-9 15z" fill="#ffab64"/>
+  </g>
+
+  <text x="251" y="141" fill="#183c34"
+        font-family="DejaVu Sans, Arial, sans-serif"
+        font-size="96" font-weight="700" letter-spacing="-5">SkillVeriq</text>
+
+  <text x="256" y="188" fill="#465d51"
+        font-family="DejaVu Sans Mono, Consolas, monospace"
+        font-size="22">Check agent skills against source code.</text>
+</svg>
+```
